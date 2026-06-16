@@ -8,7 +8,17 @@ from PIL import Image
 from tensorflow.keras.applications.efficientnet import preprocess_input
 
 # ================== 模型載入 ==================
-model = tf.keras.models.load_model("pokemon_model.keras")
+import os
+import requests
+
+MODEL_PATH = "pokemon_model.keras"
+
+if not os.path.exists(MODEL_PATH):
+    url = "https://drive.google.com/file/d/1GrhTU2WCH2oOOwddSVpV4-gKoB_q3AWO/view?usp=sharing"
+    r = requests.get(url)
+    open(MODEL_PATH, "wb").write(r.content)
+
+model = tf.keras.models.load_model(MODEL_PATH)
 
 # ================== class_names ==================
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
